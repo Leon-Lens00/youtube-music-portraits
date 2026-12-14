@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Music Portraits</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">YOUTUBE MUSIC PORTRAITS</p>
+          <h1>Tu música, tu identidad visual.</h1>
+          <p class="lede">Asigná portraits directos, creá reglas automáticas y controlá cómo se muestra cada canción en Discord.</p>
+        </div>
+        <div class="connection" id="connection-status">Discord desconectado</div>
+      </header>
+
+      <section class="now-playing" aria-labelledby="now-playing-title">
+        <div>
+          <p class="eyebrow">SONANDO AHORA</p>
+          <h2 id="now-playing-title">Todavía no detectamos una canción</h2>
+          <p id="now-playing-artist">Abrí YouTube Music y reproducí algo.</p>
+        </div>
+        <div class="quick-actions" id="quick-actions" hidden>
+          <button type="button" data-current-scope="track">Usar canción</button>
+          <button type="button" data-current-scope="artist">Usar artista</button>
+          <button type="button" data-current-scope="album">Usar álbum</button>
+        </div>
+      </section>
+
+      <section class="spotify-import" aria-labelledby="spotify-import-title">
+        <div>
+          <p class="eyebrow">SPOTIFY → YOUTUBE MUSIC</p>
+          <h2 id="spotify-import-title">Importar enlace</h2>
+          <p>Tomamos el título desde Spotify y abrimos la búsqueda equivalente en YouTube Music.</p>
+        </div>
+        <form id="spotify-form">
+          <input id="spotify-url" type="url" required placeholder="https://open.spotify.com/track/...">
+          <button class="primary" type="submit">Buscar en YouTube Music</button>
+          <div class="form-message" id="spotify-message" role="status"></div>
+        </form>
+      </section>
+
+      <div class="workspace">
+        <section class="panel" aria-labelledby="editor-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">EDITOR AVANZADO</p>
+              <h2 id="editor-title">Asignar portrait manual</h2>
+            </div>
+            <button type="button" class="text-button" id="reset-form">Limpiar</button>
+          </div>
+
+          <form id="portrait-form">
+            <label>Alcance
+              <select id="scope" required>
+                <option value="track">Canción</option>
+                <option value="album">Ãlbum</option>
+                <option value="artist">Artista</option>
+                <option value="genre">Género</option>
+                <option value="fallback">Predeterminado</option>
+              </select>
+            </label>
+            <label>Identificador
+              <input id="key" required autocomplete="off" placeholder="Nombre, video ID o género">
+            </label>
+            <label>Imagen para YouTube Music
+              <input id="image-url" type="text" autocomplete="off" placeholder="https://... o elegí un archivo">
+            </label>
+            <label class="file-picker">Elegir imagen local
+              <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              <span>Máximo recomendado: 2 MB</span>
+            </label>
+            <div class="discord-fields">
+              <label>Imagen para Discord
+                <select id="discord-kind">
+                  <option value="none">No publicar imagen</option>
+                  <option value="url">URL HTTPS</option>
+                  <option value="asset">Asset de Discord</option>
+                </select>
+              </label>
+              <label id="discord-value-label" hidden>URL o clave del asset
+                <input id="discord-value" autocomplete="off">
+              </label>
+            </div>
+            <div class="form-message" id="form-message" role="status"></div>
+            <button class="primary" type="submit">Guardar portrait</button>
+          </form>
+        </section>
+
+        <section class="panel library" aria-labelledby="library-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">BIBLIOTECA</p>
+              <h2 id="library-title">Portraits guardados</h2>
+            </div>
+            <span class="counter" id="portrait-count">0</span>
+          </div>
+          <div class="portrait-list" id="portrait-list"></div>
+        </section>
+      </div>
+
+      <div class="workspace secondary-workspace">
+        <section class="panel" aria-labelledby="rules-editor-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">AUTOMATIZACIÓN</p>
+              <h2 id="rules-editor-title">Nueva regla fallback</h2>
+            </div>
+            <button type="button" class="text-button" id="reset-rule">Limpiar</button>
+          </div>
+          <p class="panel-help">Las asignaciones directas ganan. La primera regla coincidente se usa solamente cuando no existe un portrait explícito.</p>
+          <form id="rule-form">
+            <input id="rule-id" type="hidden">
+            <label>Nombre de la regla
+              <input id="rule-name" required placeholder="Ej. Versiones live">
+            </label>
+            <div class="rule-condition">
+              <label>Campo
+                <select id="rule-field">
+                  <option value="title">Título</option>
+                  <option value="artist">Artista</option>
+                  <option value="album">Ãlbum</option>
+                  <option value="genre">Género</option>
+                  <option value="any">Cualquier campo</option>
+                </select>
+              </label>
+              <label>Condición
+                <select id="rule-operator">
+                  <option value="contains">Contiene</option>
+                  <option value="equals">Es igual a</option>
+                  <option value="startsWith">Empieza con</option>
+                </select>
+              </label>
+            </div>
+            <label>Texto a buscar
+              <input id="rule-value" required placeholder="live, lofi, remix...">
+            </label>
+            <label>Portrait que aplicará
+              <select id="rule-portrait" required></select>
+            </label>
+            <label class="toggle-row">
+              <input id="rule-enabled" type="checkbox" checked>
+              Regla activa
+            </label>
+            <div class="form-message" id="rule-message" role="status"></div>
+            <button class="primary" type="submit">Guardar regla</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="rules-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">REGLAS</p>
+              <h2 id="rules-title">Orden de evaluación</h2>
+            </div>
+            <span class="counter" id="rule-count">0</span>
+          </div>
+          <div class="rule-list" id="rule-list"></div>
+        </section>
+      </div>
+
+      <div class="workspace secondary-workspace">
+        <section class="panel history-panel" aria-labelledby="history-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">HISTORIAL</p>
+              <h2 id="history-title">Escuchado recientemente</h2>
+            </div>
+            <button type="button" class="text-button danger" id="clear-history">Vaciar</button>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+
+        <section class="panel diagnostic-panel" aria-labelledby="diagnostic-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DIAGNÓSTICO</p>
+              <h2 id="diagnostic-title">Discord y companion</h2>
+            </div>
+            <button type="button" class="text-button" id="run-diagnostic">Comprobar</button>
+          </div>
+          <div class="diagnostic-result" id="diagnostic-result">
+            <strong>Sin comprobar</strong>
+            <p>La prueba revisa Native Messaging y si Discord está configurado o en modo preview.</p>
+          </div>
+          <div class="installation-list" id="installation-list"></div>
+        </section>
+      </div>
+
+      <div class="workspace secondary-workspace">
+        <section class="panel" aria-labelledby="backup-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">RECUPERACIÓN</p>
+              <h2 id="backup-title">Backup de configuración</h2>
+            </div>
+          </div>
+          <p class="panel-help">Exportá portraits, reglas e historial antes de reinstalar o mover la extensión.</p>
+          <div class="data-actions">
+            <button type="button" class="primary" id="export-backup">Exportar JSON</button>
+            <label class="import-button">Importar JSON
+              <input id="import-backup" type="file" accept="application/json,.json">
+            </label>
+          </div>
+          <div class="form-message" id="backup-message" role="status"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="health-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SALUD</p>
+              <h2 id="health-title">Almacenamiento e imágenes</h2>
+            </div>
+            <div class="data-actions">
+              <button type="button" class="text-button" id="prune-assets">Limpiar assets</button>
+              <button type="button" class="text-button" id="check-images">Comprobar imágenes</button>
+            </div>
+          </div>
+          <div class="storage-health" id="storage-health"></div>
+          <div class="form-message" id="image-check-message" role="status"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

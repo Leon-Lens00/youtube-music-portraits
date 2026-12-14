@@ -1,0 +1,25 @@
+{
+  "name": "@music-portraits/companion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "package": "node scripts/package-host.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@music-portraits/contracts": "file:../packages/contracts",
+    "discord-api-types": "^0.38.48",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.3",
+    "esbuild": "0.28.1",
+    "postject": "1.0.0-alpha.6",
+    "tsx": "4.22.4",
+    "typescript": "6.0.3",
+    "vitest": "4.1.8"
+  }
+}

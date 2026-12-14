@@ -1,0 +1,9 @@
+{
+  "clientId": "REEMPLAZAR_CON_APPLICATION_ID_DE_DISCORD",
+  "recognition": {
+    "provider": "acoustid",
+    "clientKey": "REEMPLAZAR_CON_CLIENT_KEY_REGISTRADA_DE_ACOUSTID",
+    "fpcalcPath": "C:\\Tools\\Chromaprint\\fpcalc.exe"
+  }
+}
+

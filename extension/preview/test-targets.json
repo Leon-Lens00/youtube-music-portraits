@@ -1,0 +1,34 @@
+{
+  "targets": [
+    {
+      "id": "desierto-babi",
+      "label": "Desierto - Babi",
+      "purpose": "lyrics/portrait/player",
+      "youtubeUrl": "https://www.youtube.com/watch?v=36sMszUi864",
+      "youtubeMusicUrl": "https://music.youtube.com/watch?v=36sMszUi864",
+      "notes": "Target corto oficial de YouTube Music para validar reproductor, letras y portadas.",
+      "expectedTitleIncludes": [
+        "Desierto"
+      ],
+      "expectedArtistIncludes": [
+        "Babi"
+      ],
+      "waitForMatchMs": 120000
+    },
+    {
+      "id": "liquicity-yearmix-2015",
+      "label": "Liquicity Yearmix 2015",
+      "purpose": "chapters/long-mix",
+      "youtubeUrl": "https://www.youtube.com/watch?v=cFnZeopsqos",
+      "youtubeMusicUrl": "https://music.youtube.com/watch?v=cFnZeopsqos",
+      "notes": "Target largo para validar capítulos, timeline, loops y pitch/reverb.",
+      "expectedTitleIncludes": [
+        "Liquicity Yearmix 2015"
+      ],
+      "expectedArtistIncludes": [
+        "Liquicity"
+      ],
+      "waitForMatchMs": 120000
+    }
+  ]
+}

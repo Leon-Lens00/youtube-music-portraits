@@ -1,0 +1,25 @@
+{
+  "name": "@music-portraits/extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview:generate": "node scripts/generate-preview.mjs",
+    "preview:capture": "npm run preview:generate && node scripts/capture-preview.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview:capture-targets": "node scripts/capture-test-targets.mjs"
+  },
+  "dependencies": {
+    "@music-portraits/contracts": "file:../packages/contracts",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.1.43",
+    "esbuild": "0.28.1",
+    "playwright-core": "^1.61.1",
+    "typescript": "6.0.3",
+    "vitest": "4.1.8"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "com.leon.youtube_music_portraits",
+  "description": "Discord Rich Presence bridge for YouTube Music Portraits",
+  "path": "C:\\ABSOLUTE\\PATH\\TO\\companion\\dist\\youtube-music-portraits-host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://REPLACE_WITH_EXTENSION_ID/"
+  ]
+}
+

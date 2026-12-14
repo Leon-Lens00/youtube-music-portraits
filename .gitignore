@@ -1,0 +1,13 @@
+node_modules/
+.wxt/
+.output/
+coverage/
+dist/
+extension/preview/index.html
+extension/preview/screenshots/
+companion/config.json
+companion/native-host/com.leon.youtube_music_portraits.json
+.env
+.env.*
+!.env.example
+
