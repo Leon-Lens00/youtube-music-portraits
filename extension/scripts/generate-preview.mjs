@@ -61,14 +61,14 @@ const markup = `
 
     <nav class="studio-casillas studio-casillas--feature" aria-label="Apartados de Music Portraits Pro">
       ${[
-        ['player', '?', 'Reproductor', 'Vinilo y espectro'],
-        ['queue', '?', 'Cola', 'Fila y playlists'],
-        ['portraits', '?', 'Portadas', 'Assets y aleatorio'],
-        ['rich', '?', 'Rich Presence', 'Discord y nombres'],
-        ['chapters', '?', 'Capítulos', 'Marcas y loops'],
-        ['lyrics', '?', 'Letras', 'Karaoke sincronizado'],
-        ['reverb', '?', 'Reverb', 'Ambiente y audio'],
-        ['ambient', '?', 'Ambiente', 'Sonidos para acompañar'],
+        ['player', '&#9654;', 'Reproductor', 'Vinilo y espectro'],
+        ['queue', '&#8801;', 'Cola', 'Fila y playlists'],
+        ['portraits', '&#9678;', 'Portadas', 'Assets y aleatorio'],
+        ['rich', '&#9775;', 'Rich Presence', 'Discord y nombres'],
+        ['chapters', '&#9633;', 'Capítulos', 'Marcas y loops'],
+        ['lyrics', '&#9834;', 'Letras', 'Karaoke sincronizado'],
+        ['reverb', '&#8779;', 'Reverb', 'Ambiente y audio'],
+        ['ambient', '&#9788;', 'Ambiente', 'Sonidos para acompañar'],
       ].map(([view, icon, label, detail]) => `<button class="${view === 'player' ? 'is-active' : ''}" type="button" data-view="${view}"><span class="feature-icon">${icon}</span><span><b>${label}</b><small>${detail}</small></span></button>`).join('')}
     </nav>
 
@@ -157,7 +157,7 @@ const markup = `
         <div class="player-now-bar">
           <span class="player-now-cover"></span>
           <span class="player-now-copy"><b class="player-now-title">Dynasty</b><small class="player-now-artist">MIIA</small></span>
-          <button class="player-now-heart" type="button">?</button>
+          <button class="player-now-heart" type="button">&#9829;</button>
           <span class="player-now-pill">Pitch<br><b class="now-pitch-state">Nightcore</b></span>
           <span class="player-now-pill">Reverb<br><b class="now-reverb-state">On</b></span>
           <button class="player-now-pill player-now-pill--accent player-now-pill--button spectrum-toggle-pill" type="button">Visual<br><b class="spectrum-pill-label">Radial</b></button>

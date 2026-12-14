@@ -752,7 +752,7 @@ export const portraitStyles = `
 
   .asset-quick.is-selected::after,
   .asset-chip.is-selected::after {
-    content: '?';
+    content: '\\2713';
     position: absolute;
     right: 7px;
     bottom: 7px;

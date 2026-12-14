@@ -1398,7 +1398,7 @@ const renderChapters = (): void => {
         </span>
       </button>
       <span class="chapter-row__actions">
-        <button class="chapter-menu-button" type="button" data-action="toggle-chapter-menu" data-id="${escapeAttribute(chapter.id)}" aria-label="Acciones de chapter">?</button>
+        <button class="chapter-menu-button" type="button" data-action="toggle-chapter-menu" data-id="${escapeAttribute(chapter.id)}" aria-label="Acciones de chapter">&#8942;</button>
         ${openChapterMenuId === chapter.id ? `
           <span class="chapter-menu">
             <button type="button" data-action="seek-chapter" data-id="${escapeAttribute(chapter.id)}">Reproducir</button>

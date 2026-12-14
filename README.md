@@ -1,6 +1,18 @@
 # YouTube Music Portraits
 
-Extensión local para personalizar YouTube Music, asignar portraits por canción, álbum, artista o género y preparar Discord Rich Presence.
+Extensión para personalizar YouTube Music: reproductor con vinilo y espectro, cola y playlists rápidas, portadas propias por canción, álbum, artista o género, capítulos con loops, letras sincronizadas, reverb y sonidos de ambiente. Un companion local publica lo que suena en Discord Rich Presence y puede reconocer canciones por audio.
+
+**Tecnologías:** TypeScript, esbuild, Shadow DOM, Native Messaging, Discord RPC, Zod, Vitest · **Tests:** 173 · Monorepo con npm workspaces
+
+| Reproductor | Cola |
+|---|---|
+| ![Reproductor](docs/capturas/player.jpg) | ![Cola](docs/capturas/queue.jpg) |
+| **Portadas** | **Capítulos** |
+| ![Portadas](docs/capturas/portraits.jpg) | ![Capítulos](docs/capturas/chapters.jpg) |
+
+![Reverb y espectro](docs/capturas/reverb.jpg)
+
+<sub>Capturas generadas con `npm run preview:capture --workspace extension`, con datos de ejemplo y los estilos reales de la extensión.</sub>
 
 ## Estructura
 
@@ -46,7 +58,7 @@ El `clientId` es un identificador público; nunca guardes el Client Secret en es
 
 ## Instalación local manual
 
-La política del repositorio impide ejecutar builds automáticamente. Cuando quieras instalarla:
+La extensión funciona en cualquier sistema; el companion y su instalador están pensados para Windows.
 
 ```powershell
 # 1. Generar extensión
@@ -95,14 +107,13 @@ Después reiniciá Discord y el navegador.
 
 ## Comandos
 
-```powershell
+```bash
+npm install
 npm test
 npm run typecheck
 npm run build --workspace @music-portraits/extension
-npm run package --workspace @music-portraits/companion
+npm run package --workspace @music-portraits/companion   # Windows
 ```
-
-Los dos últimos comandos existen para uso manual, pero no se ejecutan automáticamente.
 
 ## Prioridad de portraits
 
@@ -118,4 +129,8 @@ Una imagen local puede mostrarse dentro de YouTube Music. Para que Discord la pu
 
 ## Origen
 
-Código reconstruido el 13/12/2026 a partir del historial de desarrollo con Codex, porque no se conservó la carpeta original. Pasan el typecheck y los 173 tests. No se recuperaron las capturas ni el `package-lock.json` original; `discord-api-types` se añadió a mano al companion. Algunos iconos de texto quedaron como `?`, igual que en los archivos originales.
+Código reconstruido el 13/12/2026 a partir del historial de desarrollo con Codex, porque no se conservó la carpeta original. Pasan el typecheck y los 173 tests. No se recuperaron las capturas ni el `package-lock.json` original; `discord-api-types` se añadió a mano al companion. Algunos iconos de texto perdidos se restauraron desde el mismo historial.
+
+## Licencia
+
+[MIT](LICENSE).

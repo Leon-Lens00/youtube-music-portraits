@@ -61,11 +61,11 @@ extension/preview/screenshots/targets/
 
 Nota: el navegador aislado puede no reproducir por login/autoplay, pero sirve para abrir siempre los mismos enlaces y comparar layout.
 
-### Validaci?n de target
+### Validación de target
 
 `preview:capture-targets` no acepta una captura solo por abrir la URL: espera que el overlay de la extensión muestre el título/artista esperado. Si no coincide, guarda `*-mismatch.png` y lo registra en `target-capture-report.json`.
 
-Pod?s revisar el reporte en:
+Podés revisar el reporte en:
 
 ```text
 extension/preview/screenshots/targets/target-capture-report.json
